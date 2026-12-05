@@ -28,7 +28,7 @@ Abre el botón para crear la copia en tu cuenta y conectarla a Workers Builds. C
 
 Consulta los [Releases](https://github.com/am25-labs/monitor/releases) y sincroniza tu copia con la versión que quieras desplegar. Workers Builds despliega los cambios de la rama de producción. En Ajustes → Acerca de puedes ver la versión y el SHA corto del código desplegado.
 
-Consulta la [validación en Cloudflare Free](docs/free-plan.md) y la [guía de fiabilidad](docs/reliability/es.md) para revisar la capacidad y medir la frecuencia de las comprobaciones. Cada Release estable usa una etiqueta `X.Y.Z` que coincide con la versión de `package.json` e incluye las notas y migraciones. Las verificaciones del repositorio se ejecutan manualmente y al publicar un Release.
+Consulta la [validación en Cloudflare Free](docs/free-plan.md) y la [guía de fiabilidad](docs/reliability/es.md) para revisar la capacidad y medir la frecuencia de las comprobaciones. Cada Release estable usa una etiqueta `X.Y.Z` que coincide con la versión de `package.json` e incluye las notas y migraciones. Puedes ejecutar las verificaciones de GitHub Actions manualmente.
 
 ### Autoría y licencia
 
@@ -64,7 +64,7 @@ Open the button to create a copy in your account and connect it to Workers Build
 
 Review the [Releases](https://github.com/am25-labs/monitor/releases) and sync your copy with the version you want to deploy. Workers Builds deploys changes to the production branch. Settings → About shows the deployed version and short commit SHA.
 
-See the [Cloudflare Free validation](docs/free-plan.md#english) and [reliability guide](docs/reliability/en.md) for capacity and measuring check frequency. Each stable Release is tagged `X.Y.Z` to match `package.json` and includes release notes and migration details. Source checks run manually and when a Release is published.
+See the [Cloudflare Free validation](docs/free-plan.md#english) and [reliability guide](docs/reliability/en.md) for capacity and measuring check frequency. Each stable Release is tagged `X.Y.Z` to match `package.json` and includes release notes and migration details. You can run the GitHub Actions checks manually.
 
 ### Author and license
 

@@ -170,13 +170,13 @@ test("deployment passes first-run secrets through a file after migrating", () =>
   assert.deepEqual(calls[3], ["deploy", "--config", "/config.json"]);
 });
 
-test("source workflow checks manual runs and releases without deploying", () => {
+test("source workflow runs only on manual dispatch without deploying", () => {
   const workflow = readFileSync(
     new URL("../.github/workflows/deploy.yml", import.meta.url),
     "utf8"
   );
   assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /release:\s+types: \[published\]/);
+  assert.doesNotMatch(workflow, /^\s+release:/m);
   assert.doesNotMatch(workflow, /pull_request|push:|branches:/);
   assert.match(workflow, /cancel-in-progress: true/);
   assert.match(workflow, /pnpm check/);
