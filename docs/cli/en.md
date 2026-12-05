@@ -1,6 +1,6 @@
 # Install Monitor with the CLI
 
-[Español](es.md) · [Package publishing](../publishing.md#english) · [Free validation](../free-plan.md#english)
+> This guide applies to previously published CLI versions. For new installations, see the [Workers Builds guide](../deploy.md#english).
 
 Requires Node.js 24.22.1, pnpm 10.23+, a Cloudflare account and a domain with an active DNS zone in that account. Choose a dedicated hostname without existing DNS records. No GitHub account, source checkout, agent or local application build is needed.
 

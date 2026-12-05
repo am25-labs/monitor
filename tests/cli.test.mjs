@@ -256,11 +256,9 @@ test("application, CLI and workflows use one exact Node version", async () => {
   const cli = await readJson(new URL("../packages/cli/package.json", import.meta.url));
   assert.match(app.engines.node, /^24\.\d+\.\d+$/);
   assert.equal(cli.engines.node, app.engines.node);
-  for (const name of ["deploy", "publish"]) {
-    const workflow = await readFile(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
-    assert.match(workflow, /node-version-file: package\.json/);
-    assert.doesNotMatch(workflow, /node-version:/);
-  }
+  const workflow = await readFile(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8");
+  assert.match(workflow, /node-version-file: package\.json/);
+  assert.doesNotMatch(workflow, /node-version:/);
 });
 
 test("CLI rejects Node versions other than the declared version before accessing an installation", async () => {
@@ -278,9 +276,9 @@ test("CLI rejects Node versions other than the declared version before accessing
 test("generated runtime configuration preserves engine contract without AM25 installation IDs", async () => {
   const production = await readJson(new URL("../wrangler.jsonc", import.meta.url));
   const generic = baseConfig();
-  for (const key of ["durable_objects", "migrations", "triggers", "compatibility_date", "compatibility_flags", "workers_dev", "preview_urls", "observability", "secrets"]) assert.deepEqual(generic[key], production[key]);
+  for (const key of ["durable_objects", "migrations", "triggers", "compatibility_date", "compatibility_flags", "workers_dev", "preview_urls", "observability"]) assert.deepEqual(generic[key], production[key]);
   assert.equal(generic.assets.run_worker_first, true);
-  assert.equal(JSON.stringify(generic).includes(production.account_id), false);
+  assert.equal(production.account_id, undefined);
   assert.equal(JSON.stringify(generic).includes("monitor.example.com"), false);
 });
 

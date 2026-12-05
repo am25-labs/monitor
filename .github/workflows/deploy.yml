@@ -1,6 +1,8 @@
 name: Check source
 on:
   workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
 concurrency:
@@ -16,5 +18,10 @@ jobs:
         with:
           node-version-file: package.json
           cache: pnpm
+      - name: Check release version
+        if: github.event_name == 'release' && !github.event.release.prerelease
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node -e 'if (require("./package.json").version !== process.env.RELEASE_TAG) throw new Error("The release tag must match package.json.")'
       - run: pnpm install --frozen-lockfile
       - run: pnpm check

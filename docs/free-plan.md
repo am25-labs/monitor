@@ -14,19 +14,17 @@ No se alteran intervalos, retención ni planes para hacer caber una instalación
 
 | Escenario | Estado |
 | --- | --- |
-| Instalación y actualización con APIs simuladas | Cubierto por pruebas de CLI |
-| Runtime compilado sin código fuente | Verificación requerida por GitHub Actions |
+| Instalación y actualización con APIs simuladas | Cubierto por pruebas de despliegue |
 | Instalación real en una cuenta Free dedicada | Pendiente |
 | Actualización real entre dos versiones publicadas en Free | Pendiente |
 | Capacidad y crecimiento del historial en Free | Pendiente de mediciones reales |
-| Publicación con provenance | Requerida por GitHub Actions mediante `npm publish --provenance`; independiente de la validación de Free |
 
 ### Protocolo opcional para certificar Free
 
 Esta certificación no es un requisito para instalar o publicar Monitor. No se requiere crear otra cuenta para usar la CLI. Mientras no existan mediciones, la capacidad en Free permanece sin verificar.
 
 1. Usar una cuenta Free de prueba autorizada y zona/hostname dedicados, sin infraestructura productiva. Registrar fecha, plan, versión y otros consumos de la cuenta.
-2. Instalar el paquete publicado. Ejecutar `doctor`, iniciar sesión y comprobar páginas públicas, HTTP, TCP y heartbeat con destinos propios de prueba. Enviar alertas únicamente a destinatarios de prueba autorizados.
+2. Desplegar desde GitHub con Workers Builds, iniciar sesión y comprobar páginas públicas, HTTP, TCP y heartbeat con destinos propios de prueba. Enviar alertas únicamente a destinatarios de prueba autorizados.
 3. Medir una instalación sin monitores y después 1, 5 y 10 monitores, en ejecuciones separadas, con intervalos de 60 y 300 segundos. Registrar CPU, errores, comprobaciones esperadas/recibidas, filas leídas/escritas, tamaño de D1, operaciones de Durable Objects y Queues. Usar métricas reales; no equiparar comprobaciones con filas escritas.
 4. Mantener cada escenario al menos 24 horas. Separar consumo de fondo e incremental; detener aumentos de carga ante errores de cuota o CPU. Cron y alarmas también consumen recursos sin monitores.
 5. Actualizar entre dos versiones publicadas compatibles y verificar respaldo, esquema, dominio, namespaces, historial, credenciales y continuidad de comprobaciones. Usar simulaciones o infraestructura expresamente dedicada para fallos, nunca producción de AM25.
@@ -47,8 +45,7 @@ Intervals, retention and plans are not changed to make an installation fit. Revi
 
 | Scenario | Status |
 | --- | --- |
-| Installation and upgrades with simulated APIs | Covered by CLI tests |
-| Compiled runtime without source code | Verification required by GitHub Actions |
+| Installation and upgrades with simulated APIs | Covered by deployment tests |
 | Real installation in a dedicated Free account | Pending |
 | Real upgrade between two published versions on Free | Pending |
 | Capacity and history growth on Free | Pending real measurements |
@@ -59,7 +56,7 @@ Intervals, retention and plans are not changed to make an installation fit. Revi
 This certification is not required to install or publish Monitor. You do not need to create another account to use the CLI. Until measurements exist, capacity on Free remains unverified.
 
 1. Use an authorized Free test account and dedicated zone/hostname without production infrastructure. Record the date, plan, version and other account usage.
-2. Install the published package. Run `doctor`, sign in and check public pages, HTTP, TCP and heartbeats with your own test targets. Send alerts only to authorized test recipients.
+2. Deploy from GitHub with Workers Builds, sign in and check public pages, HTTP, TCP and heartbeats with your own test targets. Send alerts only to authorized test recipients.
 3. Measure an installation with no monitors and then 1, 5 and 10 monitors in separate runs, at 60- and 300-second intervals. Record CPU, errors, expected/received checks, rows read/written, D1 size, Durable Object operations and Queues. Use actual metrics; do not equate checks with rows written.
 4. Maintain each scenario for at least 24 hours. Separate background and incremental usage; stop increasing load if quota or CPU errors occur. Cron and alarms also consume resources without monitors.
 5. Upgrade between two compatible published versions and check the backup, schema, domain, namespaces, history, credentials and continuity of checks. Use simulations or expressly dedicated infrastructure for failures, never AM25 production.

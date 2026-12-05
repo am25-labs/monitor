@@ -1,6 +1,6 @@
 {
   "name": "am25-monitor",
-  "version": "0.13.7",
+  "version": "0.14.0",
   "description": "Monitor by AM25: website, API, and background process monitoring on Cloudflare",
   "private": true,
   "type": "module",
@@ -14,12 +14,13 @@
     "dev:ui": "vite --host 127.0.0.1",
     "dev:worker": "wrangler dev --config wrangler.local.jsonc --local --test-scheduled",
     "db:local": "wrangler d1 migrations apply DB --local --config wrangler.local.jsonc",
-    "typegen": "wrangler types --config wrangler.local.jsonc --strict-vars=false",
+    "typegen": "wrangler types --config wrangler.local.jsonc --env-file scripts/local.dev.vars --strict-vars=false",
     "typecheck": "tsc --noEmit",
     "test": "vitest run && node --test tests/deploy.test.mjs tests/migrations.test.mjs tests/localization.test.mjs tests/mcp-bridge.test.mjs tests/cli.test.mjs",
     "check": "pnpm typecheck && pnpm test",
     "build": "vite build",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "update:upstream": "node scripts/update-upstream.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

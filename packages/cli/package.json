@@ -1,6 +1,7 @@
 {
   "name": "@am25/monitor",
-  "version": "0.13.7",
+  "version": "0.14.0",
+  "private": true,
   "description": "Install and maintain Monitor by AM25 on your Cloudflare account",
   "type": "module",
   "bin": { "monitor": "bin/monitor.mjs" },
@@ -8,7 +9,6 @@
   "engines": { "node": "24.22.1" },
   "dependencies": { "wrangler": "4.149.0" },
   "scripts": { "prepublishOnly": "node src/publish-guard.mjs" },
-  "publishConfig": { "access": "public", "provenance": true },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/am25-labs/monitor.git",

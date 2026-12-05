@@ -1,18 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "my-monitor",
-  "account_id": "00000000000000000000000000000000",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-10-10",
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "secrets": {
-    "required": [
-      "CONFIG_KEY",
-      "ACCESS_EMAIL"
-    ]
-  },
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
@@ -20,17 +13,8 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  "routes": [
-    {
-      "pattern": "monitor.example.com",
-      "custom_domain": true
-    }
-  ],
   "vars": {
-    "ENVIRONMENT": "production",
-    "ACCESS_TEAM_DOMAIN": "https://my-team.cloudflareaccess.com",
-    "ACCESS_AUDIENCES": "REPLACE_WITH_ACCESS_AUDIENCE",
-    "APP_ORIGIN": "https://monitor.example.com"
+    "ENVIRONMENT": "production"
   },
   "d1_databases": [
     {
